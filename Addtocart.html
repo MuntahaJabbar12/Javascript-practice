@@ -1,168 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add To Cart System</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-            background-color: #ae2d6e;
-        }
-        h1 {
-            color: #333;
-            text-align: center;
-        }
-        .product-list, .cart {
-            width: 80%;
-            margin: 20px auto;
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 0 10px #ccc;
-        }
-        .product {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 10px 0;
-            padding: 10px;
-            border-bottom: 1px solid #eee;
-        }
-        button {
-            padding: 6px 12px;
-            border: none;
-            background-color: #4CAF50;
-            color: white;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #45a049;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-        th, td {
-            text-align: center;
-            padding: 10px;
-            border-bottom: 1px solid #ddd;
-        }
-        .remove-btn {
-            background-color: #e74c3c;
-        }
-        .remove-btn:hover {
-            background-color: #c0392b;
-        }
-        #total {
-            text-align: right;
-            font-weight: bold;
-            font-size: 18px;
-            margin-top: 10px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add To Cart System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #ae2d6e;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      color: #fff;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .product-list, .cart {
+      width: 100%;
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px #ccc;
+      box-sizing: border-box;
+    }
+
+    .product {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      padding: 8px 15px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      overflow-x: auto;
+      display: block;
+    }
+
+    th, td {
+      text-align: center;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      word-wrap: break-word;
+    }
+
+    .remove-btn {
+      background-color: #e74c3c;
+    }
+
+    .remove-btn:hover {
+      background-color: #c0392b;
+    }
+
+    #total {
+      text-align: right;
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    /* ✅ RESPONSIVE PART */
+    @media (max-width: 600px) {
+      .product-list, .cart {
+        padding: 15px;
+      }
+
+      .product {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      th, td {
+        font-size: 14px;
+        padding: 8px;
+      }
+
+      #total {
+        text-align: center;
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <h1>🛒 Add To Cart System</h1>
+  <h1>🛒 Add To Cart System</h1>
 
-    <div class="product-list">
-        <h2>Products</h2>
-        <div class="product">
-            <span>Brownie</span>
-            <span>Price: Rs.500</span>
-            <button onclick="addToCart('Brownie', 500)">Add to Cart</button>
-        </div>
-        <div class="product">
-            <span>Cheesecake</span>
-            <span>Price: Rs.700</span>
-            <button onclick="addToCart('Cheesecake', 700)">Add to Cart</button>
-        </div>
-        <div class="product">
-            <span>Cookie</span>
-            <span>Price: Rs.300</span>
-            <button onclick="addToCart('Cookie', 300)">Add to Cart</button>
-        </div>
-        <div class="product">
-            <span>Muffin</span>
-            <span>Price: Rs.400</span>
-            <button onclick="addToCart('Muffin', 400)">Add to Cart</button>
-        </div>
+  <div class="product-list">
+    <h2>Products</h2>
+    <div class="product">
+      <span>Brownie</span>
+      <span>Price: Rs.500</span>
+      <button onclick="addToCart('Brownie', 500)">Add to Cart</button>
     </div>
-
-    <div class="cart">
-        <h2>Your Cart</h2>
-        <table id="cartTable">
-            <thead>
-                <tr>
-                    <th>Item</th>
-                    <th>Price (Rs)</th>
-                    <th>Quantity</th>
-                    <th>Subtotal (Rs)</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody id="cartBody">
-            </tbody>
-        </table>
-        <div id="total">Total: Rs.0</div>
+    <div class="product">
+      <span>Cheesecake</span>
+      <span>Price: Rs.700</span>
+      <button onclick="addToCart('Cheesecake', 700)">Add to Cart</button>
     </div>
+    <div class="product">
+      <span>Cookie</span>
+      <span>Price: Rs.300</span>
+      <button onclick="addToCart('Cookie', 300)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <span>Muffin</span>
+      <span>Price: Rs.400</span>
+      <button onclick="addToCart('Muffin', 400)">Add to Cart</button>
+    </div>
+  </div>
 
-    <script>
-        var cart = [];
+  <div class="cart">
+    <h2>Your Cart</h2>
+    <table id="cartTable">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price (Rs)</th>
+          <th>Quantity</th>
+          <th>Subtotal (Rs)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cartBody"></tbody>
+    </table>
+    <div id="total">Total: Rs.0</div>
+  </div>
 
-        function addToCart(itemName, price) {
-            try {
-                if (!itemName || price <= 0 || isNaN(price)) {
-                    throw "Invalid item or price!";
-                }
+  <script>
+    var cart = [];
 
-                let existingItem = cart.find(item => item.name === itemName);
-
-                if (existingItem) {
-                    existingItem.quantity++;
-                } else {
-                    cart.push({ name: itemName, price: price, quantity: 1 });
-                }
-                displayCart();
-            } catch (error) {
-                alert("Error: " + error);
-            }
+    function addToCart(itemName, price) {
+      try {
+        if (!itemName || price <= 0 || isNaN(price)) {
+          throw "Invalid item or price!";
         }
 
-        function displayCart() {
-            let cartBody = document.getElementById("cartBody");
-            cartBody.innerHTML = "";
-            let total = 0;
+        var existingItem = cart.find(function(item) {
+          return item.name === itemName;
+        });
 
-            for (let i = 0; i < cart.length; i++) {
-                let item = cart[i];
-                let subtotal = item.price * item.quantity;
-                total += subtotal;
-
-                let row = `
-                    <tr>
-                        <td>${item.name}</td>
-                        <td>${item.price}</td>
-                        <td>${item.quantity}</td>
-                        <td>${subtotal}</td>
-                        <td><button class="remove-btn" onclick="removeFromCart('${item.name}')">Remove</button></td>
-                    </tr>
-                `;
-                cartBody.innerHTML += row;
-            }
-
-            document.getElementById("total").innerText = "Total: Rs." + total;
+        if (existingItem) {
+          existingItem.quantity++;
+        } else {
+          cart.push({ name: itemName, price: price, quantity: 1 });
         }
+        displayCart();
+      } catch (error) {
+        alert("Error: " + error);
+      }
+    }
 
-        function removeFromCart(itemName) {
-            cart = cart.filter(item => item.name !== itemName);
-            displayCart();
-        }
-    </script>
+    function displayCart() {
+      var cartBody = document.getElementById("cartBody");
+      cartBody.innerHTML = "";
+      var total = 0;
 
+      for (var i = 0; i < cart.length; i++) {
+        var item = cart[i];
+        var subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        var row = `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.price}</td>
+            <td>${item.quantity}</td>
+            <td>${subtotal}</td>
+            <td><button class="remove-btn" onclick="removeFromCart('${item.name}')">Remove</button></td>
+          </tr>
+        `;
+        cartBody.innerHTML += row;
+      }
+
+      document.getElementById("total").innerText = "Total: Rs." + total;
+    }
+
+    function removeFromCart(itemName) {
+      cart = cart.filter(function(item) {
+        return item.name !== itemName;
+      });
+      displayCart();
+    }
+  </script>
 </body>
 </html>
