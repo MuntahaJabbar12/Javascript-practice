@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Form Builder & Validator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 450px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      background: #00796b;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #00796b;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    .form-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input, select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 100%;
+    }
+
+    .invalid {
+      border: 2px solid red;
+      background-color: #ffe6e6;
+    }
+
+    #submitBtn {
+      background-color: #00796b;
+      color: white;
+      padding: 10px;
+      border: none;
+      margin-top: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #submitBtn:hover {
+      background-color: #004d40;
+    }
+
+    #message {
+      margin-top: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Dynamic Form Builder</h2>
+    <div class="buttons">
+      <button onclick="addField('text')">Add Text Field</button>
+      <button onclick="addField('email')">Add Email Field</button>
+      <button onclick="addField('dropdown')">Add Dropdown</button>
+    </div>
+
+    <form id="dynamicForm" class="form-area"></form>
+    <button id="submitBtn" onclick="validateForm()">Submit</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    var form = document.getElementById("dynamicForm");
+    var message = document.getElementById("message");
+
+    function addField(type) {
+      var field;
+      switch (type) {
+        case "text":
+          field = document.createElement("input");
+          field.type = "text";
+          field.placeholder = "Enter text";
+          break;
+
+        case "email":
+          field = document.createElement("input");
+          field.type = "email";
+          field.placeholder = "Enter email";
+          break;
+
+        case "dropdown":
+          field = document.createElement("select");
+          var defaultOpt = document.createElement("option");
+          defaultOpt.value = "";
+          defaultOpt.text = "Select option";
+          field.appendChild(defaultOpt);
+
+          var options = ["Option 1", "Option 2", "Option 3"];
+          for (var i = 0; i < options.length; i++) {
+            var opt = document.createElement("option");
+            opt.value = options[i];
+            opt.text = options[i];
+            field.appendChild(opt);
+          }
+          break;
+
+        default:
+          alert("Invalid field type");
+          return;
+      }
+
+      form.appendChild(field);
+    }
+
+    function validateForm() {
+      try {
+        message.textContent = "";
+        var inputs = form.querySelectorAll("input, select");
+        if (inputs.length === 0) throw "Please add at least one field!";
+
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        var isValid = true;
+
+        for (var i = 0; i < inputs.length; i++) {
+          var field = inputs[i];
+          field.classList.remove("invalid");
+
+          if (field.type === "text") {
+            if (field.value.trim() === "") {
+              field.classList.add("invalid");
+              throw "Text field cannot be empty!";
+            }
+          } 
+          else if (field.type === "email") {
+            if (!emailRegex.test(field.value.trim())) {
+              field.classList.add("invalid");
+              throw "Invalid email format!";
+            }
+          } 
+          else if (field.tagName === "SELECT") {
+            if (field.value === "") {
+              field.classList.add("invalid");
+              throw "Please select an option!";
+            }
+          }
+        }
+
+        message.style.color = "green";
+        message.textContent = " Form submitted successfully!";
+      } 
+      catch (error) {
+        message.style.color = "red";
+        message.textContent =  + error;
+      }
+    }
+  </script>
+</body>
+</html>

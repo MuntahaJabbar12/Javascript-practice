@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat App Interface</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 400px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    h2 {
+      text-align: center;
+      background: #6a1b9a;
+      color: white;
+      padding: 10px;
+    }
+
+    .chat-box {
+      height: 400px;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .message {
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin: 5px;
+      max-width: 70%;
+      word-wrap: break-word;
+    }
+
+    .user {
+      background: #d1e7dd;
+      align-self: flex-end;
+    }
+
+    .bot {
+      background: #f8d7da;
+      align-self: flex-start;
+    }
+
+    .input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #6a1b9a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #4a148c;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <h2>Chat App 💬</h2>
+    <div id="chat-box" class="chat-box"></div>
+
+    <div class="input-area">
+      <input type="text" id="message-input" placeholder="Type a message...">
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function Message(text, sender) {
+      this.text = text;
+      this.sender = sender;
+    }
+
+    var messages = [];
+    var chatBox = document.getElementById("chat-box");
+    var input = document.getElementById("message-input");
+    var sendBtn = document.getElementById("send-btn");
+
+    sendBtn.addEventListener("click", sendMessage);
+    input.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    function sendMessage() {
+      try {
+        var text = input.value.trim();
+        if (text === "") throw "Message cannot be empty!";
+
+        var userMsg = new Message(text, "User");
+        messages.push(userMsg);
+        displayMessage(userMsg);
+
+        input.value = "";
+
+        setTimeout(() => {
+          var replies = [
+            "Got it! 😊",
+            "That’s interesting!",
+            "Really? Tell me more!",
+            "Okay, noted 👍",
+            "Haha nice one 😄",
+            "Sounds good!",
+            "I’m listening 👂"
+          ];
+
+          var randomReply = replies[Math.floor(Math.random() * replies.length)];
+          var reply = new Message(randomReply, "Bot");
+          messages.push(reply);
+          displayMessage(reply);
+        }, 1000);
+
+      } catch (error) {
+        alert(error);
+      }
+    }
+
+    function displayMessage(message) {
+      var msgDiv = document.createElement("div");
+      msgDiv.classList.add("message");
+
+      if (message.sender === "User") {
+        msgDiv.classList.add("user");
+      } else {
+        msgDiv.classList.add("bot");
+      }
+
+      msgDiv.textContent = message.text;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>
